@@ -25,7 +25,7 @@ function LiturgyItem() {
       {/* Header */}
       <div className="flex items-center gap-3">
         <button
-          onClick={() => navigate(-1)}
+          onClick={() => navigate('/public/liturgy-of-the-hours')}
           className="flex items-center gap-1 rounded-lg border border-borderColor bg-bgPrimary px-3 py-2 text-sm text-textPrimary transition-colors hover:bg-borderColor active:scale-95"
         >
           <HiArrowSmallLeft size={18} />

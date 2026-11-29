@@ -81,7 +81,7 @@ function UserMenu({ variant = 'card', placement = variant === 'card' ? 'up' : 'd
               setOpen(false);
               logoutUser();
             }}
-            className="flex w-full items-center gap-2 px-3 py-2 text-sm text-red-600 transition-colors hover:bg-bgSecondary"
+            className="flex w-full items-center gap-2 px-3 py-2 text-sm text-red-600 transition-colors hover:bg-bgSecondary dark:text-red-400"
           >
             <MdLogout size={18} /> Logout
           </button>

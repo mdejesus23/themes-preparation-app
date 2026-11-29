@@ -1,18 +1,42 @@
-import { createContext, useContext, useEffect } from 'react';
+import { createContext, useContext, useEffect, useState } from 'react';
 
 const ThemeContext = createContext();
 
-// Light-only design. This provider is kept as a passthrough so existing
-// imports (App.jsx, useTheme consumers) keep working without dark mode.
+const STORAGE_KEY = 'theme';
+const LIGHT_THEME_COLOR = '#ffffff';
+const DARK_THEME_COLOR = '#22211d';
+
+function getInitialDarkMode() {
+  // index.html applies the class before React mounts (no flash); mirror it.
+  if (document.documentElement.classList.contains('dark')) return true;
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) return saved === 'dark';
+  } catch {
+    // Storage blocked — fall back to the system preference
+  }
+  return window.matchMedia('(prefers-color-scheme: dark)').matches;
+}
+
 export function ThemeProvider({ children }) {
+  const [isDarkMode, setIsDarkMode] = useState(getInitialDarkMode);
+
   useEffect(() => {
-    // Ensure any previously-persisted dark class is cleared.
-    document.documentElement.classList.remove('dark');
-    localStorage.removeItem('theme');
-  }, []);
+    document.documentElement.classList.toggle('dark', isDarkMode);
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute('content', isDarkMode ? DARK_THEME_COLOR : LIGHT_THEME_COLOR);
+    try {
+      localStorage.setItem(STORAGE_KEY, isDarkMode ? 'dark' : 'light');
+    } catch {
+      // Storage blocked — the choice just won't persist
+    }
+  }, [isDarkMode]);
+
+  const toggleTheme = () => setIsDarkMode((prev) => !prev);
 
   return (
-    <ThemeContext.Provider value={{ isDarkMode: false, toggleTheme: () => {} }}>
+    <ThemeContext.Provider value={{ isDarkMode, toggleTheme }}>
       {children}
     </ThemeContext.Provider>
   );

@@ -57,7 +57,7 @@ function AddBookmarkForm({
         }}
         onChange={changeHandler}
         value={bookmarksName}
-        className="border-borderColor rounded border p-2 text-neutral-800"
+        className="rounded border border-borderColor bg-bgPrimary p-2 text-textPrimary placeholder:text-textSecondary"
       />
 
       {bookmarksError && (

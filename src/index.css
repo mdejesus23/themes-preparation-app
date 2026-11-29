@@ -44,6 +44,52 @@
     --border-color: #ece7db;
   }
 
+  /* ===== Dark theme — warm charcoal, same green + gold brand ===== */
+  .dark {
+    color-scheme: dark; /* native inputs, selects and scrollbars */
+
+    --custom-dark: #3a3833; /* dark buttons sit just above the surface */
+    --custom-yellow: #d4b04a;
+    --custom-light-yellow: #d4b04a1f;
+    --custom-white: #ffffff; /* stays white: text on green/red buttons */
+    --custom-grey: #9ca3af;
+    --custom-light-grey: #181714;
+    --custom-backdrop: rgba(0, 0, 0, 0.6);
+    --custom-green: #5a9165; /* readable as text and behind white text */
+    --custom-light-green: #4a8055;
+    --custom-red: #e0665d;
+    --custom-blue: #5a9165;
+
+    --header-bg: #22211d;
+    --header-text: #ece8df;
+    --header-grey: #2a2924;
+
+    --sidebar-active-bg: #263329;
+    --sidebar-active-text: #9cc9a5;
+
+    --badge-green-bg: #233528;
+    --badge-green-text: #9cc9a5;
+    --badge-amber-bg: #3a3120;
+    --badge-amber-text: #e0c46c;
+
+    --progress-track: #34322c;
+    --progress-fill: #6aa577;
+
+    --bg-primary: #22211d; /* cards, forms, inputs */
+    --bg-secondary: #181714; /* page background */
+    --text-primary: #ece8df;
+    --text-secondary: #a8a29a;
+    --border-color: #34322c;
+  }
+
+  .dark .office-readings {
+    --paper: #1e1d1a;
+    --ink: #e8e2d6;
+    --ink-soft: #b3aa9c;
+    --rubric: #e0786f;
+    --rule: #3d3a33;
+  }
+
   .office-readings {
     --paper: #fbf9f4;
     --ink: #221e1c;
@@ -297,6 +343,14 @@
     transparent 0
   );
   background-size: 22px 22px;
+}
+
+.dark .page-surface {
+  background-image: radial-gradient(
+    circle at 1px 1px,
+    rgba(255, 255, 255, 0.03) 1px,
+    transparent 0
+  );
 }
 
 @layer components {
