@@ -2,6 +2,8 @@ import { NavLink } from 'react-router-dom';
 import { HiOutlineArrowRightOnRectangle } from 'react-icons/hi2';
 import Logo from './Logo';
 import { publicLinks } from './navConfig';
+import ThemeToggle from './ThemeToggle';
+import FontSizeControl from './FontSizeControl';
 
 // On mobile the header is just the logo — navigation lives in the bottom tab
 // bar (see PublicMobileNav), matching the authenticated shell.
@@ -11,6 +13,7 @@ function PublicHeader() {
       <div className="mx-auto flex max-w-7xl items-center justify-between">
         <Logo to="/login" />
 
+        <div className="flex items-center gap-2">
         <nav className="hidden md:block">
           <ul className="flex items-center gap-2 text-sm">
             {publicLinks.map((link) => {
@@ -44,6 +47,9 @@ function PublicHeader() {
             </li>
           </ul>
         </nav>
+        <FontSizeControl />
+        <ThemeToggle />
+        </div>
       </div>
     </header>
   );

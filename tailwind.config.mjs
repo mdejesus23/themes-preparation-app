@@ -3,7 +3,7 @@ import colors from 'tailwindcss/colors';
 
 export default {
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
-  darkMode: false, // Light-only design
+  darkMode: 'class', // toggled by ThemeProvider on <html>
   theme: {
     extend: {},
     colors: {

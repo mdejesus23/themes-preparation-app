@@ -219,7 +219,7 @@ function AdminThemeReading({
       <Modal.Open opens="delete-reading">
         <button
           disabled={isDeleting}
-          className="inline-flex items-center gap-1.5 rounded-md border border-borderColor bg-bgPrimary px-3 py-1 text-xs font-semibold text-red-600 transition-colors hover:border-red-600 hover:bg-red-50 disabled:opacity-60"
+          className="inline-flex items-center gap-1.5 rounded-md border border-borderColor bg-bgPrimary px-3 py-1 text-xs font-semibold text-red-600 transition-colors hover:border-red-600 hover:bg-red-50 disabled:opacity-60 dark:text-red-400 dark:hover:bg-red-500/10"
         >
           <HiTrash size={14} /> Delete
         </button>

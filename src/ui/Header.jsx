@@ -2,6 +2,8 @@ import { HiOutlineBell } from 'react-icons/hi2';
 import useUserStore from '../store/useUserStore';
 import Logo from './Logo';
 import UserMenu from './UserMenu';
+import ThemeToggle from './ThemeToggle';
+import FontSizeControl from './FontSizeControl';
 
 function Header() {
   const user = useUserStore((state) => state.user);
@@ -25,6 +27,8 @@ function Header() {
       </div>
 
       <div className="flex items-center gap-3">
+        <FontSizeControl />
+        <ThemeToggle />
         <button
           className="relative rounded-full p-2 text-textSecondary transition-colors hover:bg-bgSecondary hover:text-textPrimary"
           aria-label="Notifications"

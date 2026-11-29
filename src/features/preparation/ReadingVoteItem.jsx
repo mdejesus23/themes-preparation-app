@@ -96,7 +96,7 @@ function ReadingVoteItem({
       </button>
       <button
         onClick={() => decrementVotes(_id)}
-        className="flex h-6 w-6 items-center justify-center rounded-full border border-borderColor text-red-500 transition-colors hover:bg-red-50"
+        className="flex h-6 w-6 items-center justify-center rounded-full border border-borderColor text-red-500 transition-colors hover:bg-red-50 dark:hover:bg-red-500/10"
         aria-label="Remove vote"
       >
         <HiMinusSmall />
