@@ -3,6 +3,7 @@ import { HiOutlineArrowRightOnRectangle } from 'react-icons/hi2';
 import Logo from './Logo';
 import { publicLinks } from './navConfig';
 import ThemeToggle from './ThemeToggle';
+import FontSizeControl from './FontSizeControl';
 
 // On mobile the header is just the logo — navigation lives in the bottom tab
 // bar (see PublicMobileNav), matching the authenticated shell.
@@ -46,6 +47,7 @@ function PublicHeader() {
             </li>
           </ul>
         </nav>
+        <FontSizeControl />
         <ThemeToggle />
         </div>
       </div>

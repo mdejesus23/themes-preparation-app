@@ -2,11 +2,13 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { useLiturgyItem } from './useLiturgyItem';
 import Loader from '../../ui/Loader';
 import { HiArrowSmallLeft } from 'react-icons/hi2';
+import useReadingSettingsStore from '../../store/readingSettingsStore';
 
 function LiturgyItem() {
   const { liturgyId } = useParams();
   const navigate = useNavigate();
   const { isPending, data, error } = useLiturgyItem(liturgyId);
+  const readingScale = useReadingSettingsStore((s) => s.readingScale);
 
   if (isPending) return <Loader />;
   if (error) {
@@ -46,6 +48,7 @@ function LiturgyItem() {
       <div className="rounded-lg border border-borderColor bg-bgSecondary shadow-sm">
         <div
           className="reading-content px-4 py-6 md:px-8"
+          style={{ '--reading-scale': readingScale }}
           dangerouslySetInnerHTML={{ __html: reading.htmlContent }}
         />
       </div>
