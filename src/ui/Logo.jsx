@@ -27,7 +27,7 @@ function Logo({ to = '/themes', compact = false }) {
         </span>
         {!compact && (
           <span className="text-xs font-medium text-textSecondary">
-            Preparation App
+            Scripture App
           </span>
         )}
       </span>
