@@ -42,7 +42,7 @@ export const publicLinks = [
 // uppercase label followed by its links.
 export const navGroups = [
   {
-    label: 'Preparation',
+    label: 'Biblical themes',
     items: [
       {
         to: '/themes',
